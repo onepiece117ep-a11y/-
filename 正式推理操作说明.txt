@@ -1,0 +1,22 @@
+正式推理操作说明
+
+1. 安装运行环境
+winget install -e --id Ollama.Ollama --source winget --accept-source-agreements --accept-package-agreements
+重新打开PowerShell后执行：ollama --version
+启动模型：ollama pull qwen2.5:7b；ollama serve
+
+2. 填入正式数据
+- 科创50正式新闻样本.csv：至少填写新闻ID、股票代码、新闻标题、发布时间；新闻摘要为可选但建议填写。
+- Persona权重.csv：根据CHFS授权微观数据或经过核验的人口权重填写权重列；权重应归一化。
+
+3. 执行正式推理
+cd /d C:\科研立项
+C:\科研立项\.venv\Scripts\python.exe run_llm_persona_inference.py
+
+4. 输出校验
+- LLM_Persona原始输出.jsonl：逐新闻逐Persona的原始响应与决策。
+- LLM_Persona推理结果.csv：结构化结果。
+- 所有decision不得为INVALID；若存在INVALID，应检查提示或模型输出后重跑。
+
+5. 真实系数接续
+推理完成后，必须汇总得到文章级和公司日LLM-ND，再合并真实行情和历史成分股；只有正式回归脚本重新输出系数后，才能更新投稿稿。任何替代词典代理系数不得替换正式LLM系数。

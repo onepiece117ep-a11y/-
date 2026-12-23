@@ -1,0 +1,32 @@
+正式LLM接续说明（2026-11-05）
+
+当前状态
+- 已完成计量环境、真实新闻试采、真实行情采集及替代方法回归管线。
+- 本机未检测到 Ollama 可执行文件，正式LLM推理尚未执行。
+- 现有替代结果不能作为正式LLM新闻分歧度结果。
+
+本机 Ollama 安装与验证（Windows PowerShell）
+1. 安装：winget install -e --id Ollama.Ollama --source winget --accept-source-agreements --accept-package-agreements
+2. 关闭并重新打开终端。
+3. 验证：ollama --version
+4. 下载模型：ollama pull qwen2.5:7b
+5. 运行测试：ollama run qwen2.5:7b
+
+正式数据所需项
+- 经授权获取的CHFS 2021微观数据或至少216种人物组合的经验权重。
+- 覆盖研究期的历史新闻标题、正文摘要、发布时间和上市公司代码。
+- 科创50历史调样公告对应的成分股面板。
+- 已记录提示、随机种子、模型版本和推理参数的LLM输出。
+
+接续步骤
+1. 将正式新闻样本放入科创50正式新闻样本.csv。
+2. 将216 Persona权重放入Persona权重.csv。
+3. 运行LLM人物推理脚本，保存逐角色Decision、Explanation及原始JSON。
+4. 汇总文章级LLM-ND及公司日LLM-ND。
+5. 合并历史行情与历史成分股。
+6. 执行run_pilot_real_analysis.py对应的正式回归版本。
+7. 只有正式回归CSV重新生成后，才将系数写入投稿稿。
+
+真实系数文件
+- 科创50替代方法真实实证结果.csv：真实数据，但使用词典代理指标，不是正式LLM-ND。
+- 正式LLM-ND系数文件尚不存在，因此未伪造正式系数。
